@@ -97,12 +97,12 @@ router.post('/callback', (req, res) => {
 
     const parsed = JSON.parse(data);
     const app_trans_id = parsed.app_trans_id;
-    const return_code = Number(parsed.return_code || parsed.resultCode || parsed.returncode || -1);
 
     if (ORDERS[app_trans_id]) {
       ORDERS[app_trans_id].callback = parsed;
       ORDERS[app_trans_id].updatedAt = new Date().toISOString();
-      ORDERS[app_trans_id].status = return_code === 1 || return_code === 0 ? 'PAID' : 'FAILED';
+      // ZaloPay only calls back when the payment succeeded; data has no return_code
+      ORDERS[app_trans_id].status = 'PAID';
     }
 
     console.log('✅ Callback verified for order:', app_trans_id);
